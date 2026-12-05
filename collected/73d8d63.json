@@ -1,6 +1,6 @@
 {
-  "school": "广东药科大学 中山校区",
   "meta": {
+    "school": "广东药科大学 中山校区",
     "updatedAt": "2026-12-03",
     "authors": [
       {
@@ -10,30 +10,8 @@
       }
     ]
   },
-  "rules": {
-    "male": {
-      "speedTop": 2.17,
-      "speedBottom": 10.0,
-      "stepTop": 300,
-      "stepBottom": 60,
-      "minRunTime": 360,
-      "timeInterval": 30,
-      "validTime": [
-        {
-          "start": "06:00:00",
-          "end": "21:00:00"
-        }
-      ],
-      "runningPauseTime": 900,
-      "unqualifiedRate": 30,
-      "intervalStepModel": 0,
-      "speedStandard": 900,
-      "sequenceRule": 1,
-      "freedomElectronicFence": 0,
-      "dayGoal": 8000.0,
-      "minDistance": 1500
-    },
-    "female": {
+  "rules": [
+    {
       "speedTop": 2.17,
       "speedBottom": 10.0,
       "stepTop": 300,
@@ -54,8 +32,30 @@
       "freedomElectronicFence": 0,
       "dayGoal": 5000.0,
       "minDistance": 1000
+    },
+    {
+      "speedTop": 2.17,
+      "speedBottom": 10.0,
+      "stepTop": 300,
+      "stepBottom": 60,
+      "minRunTime": 360,
+      "timeInterval": 30,
+      "validTime": [
+        {
+          "start": "06:00:00",
+          "end": "21:00:00"
+        }
+      ],
+      "runningPauseTime": 900,
+      "unqualifiedRate": 30,
+      "intervalStepModel": 0,
+      "speedStandard": 900,
+      "sequenceRule": 1,
+      "freedomElectronicFence": 0,
+      "dayGoal": 8000.0,
+      "minDistance": 1500
     }
-  },
+  ],
   "fence": {
     "id": 1421,
     "points": [

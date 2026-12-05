@@ -15,12 +15,12 @@ collected/<hash7>.json    one mod per campus (see below)
 manifest.json             the index — maintained by the repository owner only
 ```
 
-- `<hash7>` = the first 7 hex characters of SHA-256 (lowercase) of the mod's `school` string,
+- `<hash7>` = the first 7 hex characters of SHA-256 (lowercase) of the mod's `meta.school` string,
   **verbatim** — the server's spelling exactly as it appears in the session: spaces, punctuation
   and case untouched (case is irrelevant for Chinese school names anyway). No folding, no
   normalization. The file name must equal that prefix; a mismatching file is rejected. Seven hex
   chars = 28 bits: fine for a community-scale collection, and a collision means two campuses'
-  mod files claim one name — rejected at review, since every mod also carries its full `school`
+  mod files claim one name — rejected at review, since every mod also carries its full `meta.school`
   string.
 - `manifest.json` maps each hash prefix to the refs its file has been changed in:
   `{"<hash7>": ["<ref1>", "<ref2>"], …}`. The **last ref serves the default**, earlier refs are
@@ -34,12 +34,12 @@ manifest.json             the index — maintained by the repository owner only
 
 ```json
 {
-  "school": "<school name as the server session spells it, e.g. the campus name>",
   "meta": {
+    "school": "<school name as the server session spells it, e.g. the campus name>",
     "updatedAt": "2026-12-03",
     "authors": [{ "name": "…", "contact": "email or null", "role": "creator" }]
   },
-  "rules": { "male": { "…": "runRuleModel fields" }, "female": { "…": "same shape" } },
+  "rules": [ { "…": "runRuleModel fields, sex 0" }, { "…": "same shape, sex 1" } ],
   "fence": { "id": 1421, "points": [[lat, lng], "… GCJ-02"] },
   "roads": { "type": "FeatureCollection", "features": ["… GCJ-02, bare: type + features only"] }
 }
@@ -55,9 +55,10 @@ manifest.json             the index — maintained by the repository owner only
 - `authors[].role` is `creator` (the mod's origin maintainer) or `contributor`. Questions about
   one mod go to its listed authors by email; a change to an existing mod is a PR that edits that
   file and adds the editor as a `contributor` author.
-- `rules` holds the **current** values only (units: pace min/km, steps per 10 s — the server's
-  `runRuleModel` verbatim). Rule history lives in git: pin an earlier ref from the manifest entry
-  and read that commit's file.
+- `rules` is a **two-element array indexed by the server's `sex` value** — index 0 carries the
+  sex-0 (female) rule object, index 1 the sex-1 (male) one; each element is the server's
+  `runRuleModel` verbatim (units: pace min/km, steps per 10 s), current values only. Rule
+  history lives in git: pin an earlier ref from the manifest entry and read that commit's file.
 - `fence` is the run geofence (`api/v1/getGeoFenceForRun`, GCJ-02, latitude first).
 - `roads` is **original mod content, not a server snapshot** — the campus road network feeding
   yaw-world-protocol's navigation and run-simulation algorithms. It is embedded as a bare GeoJSON
